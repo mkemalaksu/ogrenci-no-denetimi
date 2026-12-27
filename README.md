@@ -1,46 +1,49 @@
 # Öğrenci Numarası Denetimi
 
-`girisler.txt` dosyasındaki öğrenci numaralarını okuyup denetim rakamını kontrol eden ve geçersiz numaraları `gecersiz.txt` dosyasına yazan C programı.
+Gazi Üniversitesi Teknoloji Fakültesi, BMT103 Algoritma ve Programlamaya Giriş dersi dönem projesi. 1. şube, 12. grup, soru 29
 
-## Grup üyeleri
+Program, `girisler.txt` dosyasındaki öğrenci numaralarını okur, son rakamı doğru olmayanları bulur ve `gecersiz.txt` dosyasına yazar.
 
-| Ad Soyad | Öğrenci No |
-|---|---|
-| Mustafa Kemal Aksu | 26181616024 |
-| Hüseyin Sönmez | 26181616015 |
-| Tunay Topçu | 26181617021 |
+## Numara nasıl kontrol ediliyor?
 
-## Problem
+Numaralar `a1b1a2b2a3b3-x` şeklindedir. Tireden sonraki `x`, ilk altı rakamdan hesaplanan denetim rakamıdır.
 
-Öğrenci numaraları `a1b1a2b2a3b3-x` biçimindedir. `x`, denetim rakamıdır.
+```
+c1 = a1 + b1
+c2 = |a2 - b2|
+c3 = a3 * b3
+```
 
-- `c1 = a1 + b1`
-- `c2 = |a2 - b2|`
-- `c3 = a3 * b3`
+Bu üç sayının toplamının 10'a bölümünden kalan `x`'e eşitse numara geçerlidir.
 
-`(c1 + c2 + c3) % 10` değeri `x`'e eşitse numara geçerlidir.
-
-**Örnek:** `104629-1` için `c1 = 1 + 0 = 1`, `c2 = |4 - 6| = 2`, `c3 = 2 * 9 = 18`. Toplam 21, 10'a bölümünden kalan 1 olduğu için numara geçerlidir.
-
-## Dosyalar
-
-| Dosya | Açıklama |
-|---|---|
-| `main.c` | Programın kaynak kodu |
-| `girisler.txt` | Kontrol edilecek 300 öğrenci numarası |
-| `gecersiz.txt` | Programın bulduğu geçersiz numaralar |
+Örneğin `104629-1` için 1 + 2 + 18 = 21 çıkar. Kalan 1 olduğu için numara geçerlidir. `104629-3` ise geçersizdir.
 
 ## Çalıştırma
+
+### CLion
+
+1. Projeyi CLion ile açın.
+2. `Run > Edit Configurations` menüsüne girin.
+3. `Working directory` kısmında `girisler.txt` dosyasının bulunduğu klasörü seçin.
+4. Programı çalıştırın.
+
+Bu ayar yapılmazsa program dosyayı bulamayıp "Dosya acilamadi" yazabilir.
+
+### Terminal
 
 ```bash
 gcc main.c -o denetim
 ./denetim
 ```
 
-Program, `girisler.txt` ile aynı klasörde çalıştırılmalıdır.
+Komutları `girisler.txt` dosyasının bulunduğu klasörde çalıştırın.
 
 ## Sonuç
 
-| Toplam | Geçerli | Geçersiz |
-|---|---|---|
-| 300 | 192 | 108 |
+Repodaki `girisler.txt` dosyasında 300 numara var. Program bunların 192'sini geçerli, 108'ini geçersiz buluyor.
+
+## Hazırlayanlar
+
+- Mustafa Kemal Aksu - 26181616024
+- Hüseyin Sönmez - 26181616015
+- Tunay Topçu - 26181617021
